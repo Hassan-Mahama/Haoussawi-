@@ -4,59 +4,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Haoussawi</title>
+  <title>Haoussawi Market</title>
   <style>
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f4f6f8;
+      background: #f5f5f5;
       color: #222;
-      text-align: center;
     }
     header {
-      background: #087d50;
+      background: #087b48;
       color: white;
-      padding: 35px 15px;
+      padding: 25px 15px;
+      text-align: center;
     }
-    main {
-      padding: 40px 20px;
+    nav {
+      background: #075c38;
+      padding: 14px;
+      text-align: center;
     }
-    h1 { font-size: 32px; }
-    p { font-size: 18px; line-height: 1.6; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 10px;
+    }
+    .recherche {
+      text-align: center;
+      padding: 25px 10px;
+    }
+    .recherche input {
+      width: 85%;
+      max-width: 400px;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+      color: #087b48;
+    }
+    .produits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+    }
+    .carte {
+      background: white;
+      width: 260px;
+      padding: 18px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px #ddd;
+    }
+    .photo {
+      background: #e5eee8;
+      padding: 35px 10px;
+      border-radius: 8px;
+      color: #087b48;
+    }
     button {
-      background: #087d50;
+      background: #087b48;
       color: white;
       border: none;
-      padding: 14px 25px;
-      border-radius: 8px;
-      font-size: 17px;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
     }
     footer {
-      background: #222;
+      background: #075c38;
       color: white;
+      text-align: center;
       padding: 20px;
-      margin-top: 50px;
+      margin-top: 30px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Bienvenue sur Haoussawi</h1>
-    <p>Notre premier site web</p>
+    <h1>Haoussawi Market</h1>
+    <p>Votre marché en ligne au Tchad</p>
   </header>
-  <main>
-    <h2>Découvrez Haoussawi</h2>
-    <p>
-      Bienvenue sur notre plateforme.
-      Nous sommes heureux de vous accueillir !
-    </p>
-    <button onclick="alert('Bienvenue sur Haoussawi !')">
-      Découvrir
-    </button>
-  </main>
-  <footer>
-    © 2026 Haoussawi - Tous droits réservés
+
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="recherche">
+    <input type="text" id="recherche"
+      placeholder="Rechercher un produit..."
+      oninput="chercherProduit()">
+  </section>
+
+  <h2 id="produits">Nos produits</h2>
+
+  <section class="produits">
+    <div class="carte">
+      <div class="photo">Photo du produit 1</div>
+      <h3>Produit 1</h3>
+      <p>Prix : à ajouter en FCFA</p>
+      <button onclick="commander('Produit 1')">
+        Commander sur WhatsApp
+      </button>
+    </div>
+
+    <div class="carte">
+      <div class="photo">Photo du produit 2</div>
+      <h3>Produit 2</h3>
+      <p>Prix : à ajouter en FCFA</p>
+      <button onclick="commander('Produit 2')">
+        Commander sur WhatsApp
+      </button>
+    </div>
+
+    <div class="carte">
+      <div class="photo">Photo du produit 3</div>
+      <h3>Produit 3</h3>
+      <p>Prix : à ajouter en FCFA</p>
+      <button onclick="commander('Produit 3')">
+        Commander sur WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>Haoussawi Market - Tchad</p>
+    <p>Merci de visiter notre boutique !</p>
   </footer>
+
+  <script>
+    function commander(produit) {
+      let message = "Bonjour, je souhaite commander : " + produit;
+      let url = "https://wa.me/23568744940?text=" +
+        encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
+    function chercherProduit() {
+      let texte = document.getElementById("recherche")
+        .value.toLowerCase();
+
+      document.querySelectorAll(".carte").forEach(carte => {
+        carte.style.display = carte.innerText
+          .toLowerCase().includes(texte) ? "block" : "none";
+      });
+    }
+  </script>
 </body>
-  </html>
-  
+      </html>
+      
