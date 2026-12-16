@@ -1,158 +1,436 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Haoussawi Market</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-    }
-    header {
-      background: #087b48;
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-    }
-    nav {
-      background: #075c38;
-      padding: 14px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 10px;
-    }
-    .recherche {
-      text-align: center;
-      padding: 25px 10px;
-    }
-    .recherche input {
-      width: 85%;
-      max-width: 400px;
-      padding: 13px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-    h2 {
-      text-align: center;
-      color: #087b48;
-    }
-    .produits {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      padding: 15px;
-    }
-    .carte {
-      background: white;
-      width: 260px;
-      padding: 18px;
-      border-radius: 10px;
-      text-align: center;
-      box-shadow: 0 2px 8px #ddd;
-    }
-    .photo {
-      background: #e5eee8;
-      padding: 35px 10px;
-      border-radius: 8px;
-      color: #087b48;
-    }
-    button {
-      background: #087b48;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    footer {
-      background: #075c38;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haoussawi Market</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Tahoma, sans-serif;
+  background: #f5f7f6;
+  color: #17251f;
+}
+
+header {
+  background: #103c2d;
+  color: white;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+header h1 { font-size: 27px; letter-spacing: 1px; }
+header p { margin-top: 7px; color: #d5e7dd; font-size: 14px; }
+
+.language-area {
+  background: #103c2d;
+  text-align: center;
+  padding: 0 12px 18px;
+}
+
+.language-area button {
+  padding: 10px 15px;
+  margin: 4px;
+  border: 1px solid white;
+  border-radius: 22px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.language-area button.active {
+  background: white;
+  color: #103c2d;
+}
+
+.hero {
+  background: linear-gradient(120deg, #164c38, #287957);
+  color: white;
+  padding: 38px 20px;
+  text-align: center;
+}
+
+.hero h2 { font-size: 27px; margin-bottom: 12px; }
+.hero p { line-height: 1.7; color: #e0eee6; }
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 15px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d7e1dc;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 11px 16px;
+  border: 1px solid #d4e0d9;
+  border-radius: 25px;
+  background: white;
+  color: #164c38;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: #164c38;
+  color: white;
+}
+
+.section-title { font-size: 22px; margin-bottom: 18px; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5ebe7;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  padding-bottom: 15px;
+}
+
+.phone-picture {
+  height: 155px;
+  background: linear-gradient(145deg, #e8f0eb, #d6e5dc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  width: 65px;
+  height: 125px;
+  border: 4px solid #23382f;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #405c4c, #101b16);
+  position: relative;
+  box-shadow: 5px 6px 10px rgba(0,0,0,0.15);
+}
+
+.phone:before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 5px;
+  border-radius: 8px;
+  background: #18251f;
+  top: 5px;
+  left: 19px;
+}
+
+.phone:after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #c6d6cb;
+  border-radius: 50%;
+  top: 13px;
+  left: 7px;
+}
+
+.card-content { padding: 13px; }
+.brand {
+  color: #478365;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.card h3 { font-size: 16px; margin-bottom: 9px; }
+
+.price {
+  color: #164c38;
+  font-weight: bold;
+  font-size: 15px;
+  min-height: 34px;
+  margin-bottom: 12px;
+}
+
+.whatsapp {
+  display: block;
+  background: #16864b;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 11px 5px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 10px;
+  color: #68766e;
+  grid-column: 1 / -1;
+}
+
+footer {
+  margin-top: 35px;
+  background: #103c2d;
+  color: white;
+  text-align: center;
+  padding: 24px 15px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+footer a { color: #b9e9ce; text-decoration: none; }
+
+body.arabic { font-family: Tahoma, Arial, sans-serif; }
+body.arabic .card-content { text-align: right; }
+
+@media(max-width: 400px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  header h1 { font-size: 23px; }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Haoussawi Market</h1>
-    <p>Votre marché en ligne au Tchad</p>
-  </header>
 
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#produits">Produits</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header>
+  <h1>HAOUSSAWI MARKET</h1>
+  <p id="header-subtitle">Votre boutique de téléphones au Tchad</p>
+</header>
 
-  <section class="recherche">
-    <input type="text" id="recherche"
-      placeholder="Rechercher un produit..."
-      oninput="chercherProduit()">
-  </section>
+<div class="language-area">
+  <button id="fr-btn" class="active" onclick="changeLanguage('fr')">🇫🇷 Français</button>
+  <button id="en-btn" onclick="changeLanguage('en')">🇬🇧 English</button>
+  <button id="ar-btn" onclick="changeLanguage('ar')">🇸🇦 العربية</button>
+</div>
 
-  <h2 id="produits">Nos produits</h2>
+<section class="hero">
+  <h2 id="welcome">Bienvenue chez Haoussawi Market</h2>
+  <p id="description">Découvrez nos différentes marques de téléphones. Choisissez votre modèle et contactez-nous sur WhatsApp.</p>
+</section>
 
-  <section class="produits">
-    <div class="carte">
-      <div class="photo">Photo du produit 1</div>
-      <h3>Produit 1</h3>
-      <p>Prix : à ajouter en FCFA</p>
-      <button onclick="commander('Produit 1')">
-        Commander sur WhatsApp
-      </button>
-    </div>
+<main class="container">
+  <input type="text" id="search" class="search" placeholder="Rechercher un téléphone...">
 
-    <div class="carte">
-      <div class="photo">Photo du produit 2</div>
-      <h3>Produit 2</h3>
-      <p>Prix : à ajouter en FCFA</p>
-      <button onclick="commander('Produit 2')">
-        Commander sur WhatsApp
-      </button>
-    </div>
+  <div class="filters">
+    <button class="filter-btn active" data-brand="Tous" id="all-btn">Toutes les marques</button>
+    <button class="filter-btn" data-brand="Samsung">Samsung</button>
+    <button class="filter-btn" data-brand="Tecno">Tecno</button>
+    <button class="filter-btn" data-brand="Infinix">Infinix</button>
+    <button class="filter-btn" data-brand="Oppo">Oppo</button>
+    <button class="filter-btn" data-brand="Redmi">Redmi</button>
+  </div>
 
-    <div class="carte">
-      <div class="photo">Photo du produit 3</div>
-      <h3>Produit 3</h3>
-      <p>Prix : à ajouter en FCFA</p>
-      <button onclick="commander('Produit 3')">
-        Commander sur WhatsApp
-      </button>
-    </div>
-  </section>
+  <h2 class="section-title" id="catalogue-title">Tous nos téléphones</h2>
+  <div class="products" id="products"></div>
+</main>
 
-  <footer id="contact">
-    <p>Haoussawi Market - Tchad</p>
-    <p>Merci de visiter notre boutique !</p>
-  </footer>
+<footer>
+  <strong>HAOUSSAWI MARKET</strong><br>
+  <span id="footer-text">Votre satisfaction, notre priorité.</span><br>
+  Tchad 🇹🇩<br>
+  WhatsApp: <a href="https://wa.me/23568744940">+235 68 74 49 40</a>
+</footer>
 
-  <script>
-    function commander(produit) {
-      let message = "Bonjour, je souhaite commander : " + produit;
-      let url = "https://wa.me/23568744940?text=" +
-        encodeURIComponent(message);
-      window.open(url, "_blank");
-    }
+<script>
+const phones = [
+  {brand:"Samsung", name:"Samsung A14", price:"70 000 FCFA"},
+  {brand:"Samsung", name:"Samsung A15", price:"75 000 FCFA"},
+  {brand:"Samsung", name:"Samsung A16", price:"80 000 FCFA"},
+  {brand:"Samsung", name:"Samsung A17", price:"90 000 FCFA"},
+  {brand:"Samsung", name:"Samsung A18", price:null},
+  {brand:"Samsung", name:"Samsung S23", price:null},
+  {brand:"Samsung", name:"Samsung S24", price:null},
+  {brand:"Samsung", name:"Samsung S25", price:null},
 
-    function chercherProduit() {
-      let texte = document.getElementById("recherche")
-        .value.toLowerCase();
+  {brand:"Tecno", name:"Tecno Spark 20", price:"75 000 à 80 000 FCFA"},
+  {brand:"Tecno", name:"Tecno Spark 30", price:null},
+  {brand:"Tecno", name:"Tecno Camon 20", price:null},
+  {brand:"Tecno", name:"Tecno Camon 30", price:null},
 
-      document.querySelectorAll(".carte").forEach(carte => {
-        carte.style.display = carte.innerText
-          .toLowerCase().includes(texte) ? "block" : "none";
-      });
-    }
-  </script>
+  {brand:"Infinix", name:"Infinix Hot 30", price:null},
+  {brand:"Infinix", name:"Infinix Hot 40", price:"90 000 FCFA"},
+  {brand:"Infinix", name:"Infinix Hot 50", price:null},
+
+  {brand:"Oppo", name:"Oppo A38", price:"95 000 FCFA"},
+  {brand:"Oppo", name:"Oppo A58", price:null},
+  {brand:"Oppo", name:"Oppo A78", price:null},
+
+  {brand:"Redmi", name:"Redmi Note 13", price:"75 000 FCFA"},
+  {brand:"Redmi", name:"Redmi Note 14", price:null}
+];
+
+const translations = {
+  fr: {
+    subtitle:"Votre boutique de téléphones au Tchad",
+    welcome:"Bienvenue chez Haoussawi Market",
+    description:"Découvrez nos différentes marques de téléphones. Choisissez votre modèle et contactez-nous sur WhatsApp.",
+    search:"Rechercher un téléphone...",
+    all:"Toutes les marques",
+    catalogue:"Tous nos téléphones",
+    footer:"Votre satisfaction, notre priorité.",
+    order:"Commander sur WhatsApp",
+    unknown:"Prix à confirmer sur WhatsApp",
+    empty:"Aucun téléphone trouvé.",
+    brandTitle:"Téléphones"
+  },
+  en: {
+    subtitle:"Your phone shop in Chad",
+    welcome:"Welcome to Haoussawi Market",
+    description:"Discover our different phone brands. Choose your model and contact us on WhatsApp.",
+    search:"Search for a phone...",
+    all:"All brands",
+    catalogue:"All our phones",
+    footer:"Your satisfaction is our priority.",
+    order:"Order on WhatsApp",
+    unknown:"Price to be confirmed on WhatsApp",
+    empty:"No phones found.",
+    brandTitle:"Phones"
+  },
+  ar: {
+    subtitle:"متجركم للهواتف في تشاد",
+    welcome:"مرحباً بكم في حوساوي ماركت",
+    description:"اكتشفوا مختلف أنواع الهواتف. اختاروا الطراز المناسب وتواصلوا معنا عبر واتساب.",
+    search:"ابحث عن هاتف...",
+    all:"جميع العلامات التجارية",
+    catalogue:"جميع هواتفنا",
+    footer:"رضاكم هو أولويتنا.",
+    order:"اطلب عبر واتساب",
+    unknown:"السعر يُؤكَّد عبر واتساب",
+    empty:"لم يتم العثور على أي هاتف.",
+    brandTitle:"هواتف"
+  }
+};
+
+let language = "fr";
+let selectedBrand = "Tous";
+
+const products = document.getElementById("products");
+const search = document.getElementById("search");
+const title = document.getElementById("catalogue-title");
+
+function changeLanguage(lang) {
+  language = lang;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("arabic", lang === "ar");
+
+  const t = translations[lang];
+
+  document.getElementById("header-subtitle").textContent = t.subtitle;
+  document.getElementById("welcome").textContent = t.welcome;
+  document.getElementById("description").textContent = t.description;
+  search.placeholder = t.search;
+  document.getElementById("all-btn").textContent = t.all;
+  document.getElementById("footer-text").textContent = t.footer;
+
+  ["fr","en","ar"].forEach(code => {
+    document.getElementById(code + "-btn").classList.toggle("active", code === lang);
+  });
+
+  displayPhones();
+}
+
+function displayPhones() {
+  const t = translations[language];
+  const searchText = search.value.toLowerCase();
+
+  const filtered = phones.filter(phone => {
+    const matchesBrand = selectedBrand === "Tous" || phone.brand === selectedBrand;
+    const matchesSearch = phone.name.toLowerCase().includes(searchText);
+    return matchesBrand && matchesSearch;
+  });
+
+  products.innerHTML = "";
+
+  title.textContent = selectedBrand === "Tous"
+    ? t.catalogue
+    : t.brandTitle + " " + selectedBrand;
+
+  if (filtered.length === 0) {
+    products.innerHTML = `<div class="empty">${t.empty}</div>`;
+    return;
+  }
+
+  filtered.forEach(phone => {
+    const message = {
+      fr: "Bonjour Haoussawi Market, je suis intéressé par le " + phone.name + ". Pouvez-vous me donner des informations ?",
+      en: "Hello Haoussawi Market, I am interested in the " + phone.name + ". Can you give me more information?",
+      ar: "مرحباً، أنا مهتم بهاتف " + phone.name + ". هل يمكنكم إعطائي معلومات عنه؟"
+    }[language];
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const picture = document.createElement("div");
+    picture.className = "phone-picture";
+
+    const phoneShape = document.createElement("div");
+    phoneShape.className = "phone";
+    picture.appendChild(phoneShape);
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const brand = document.createElement("div");
+    brand.className = "brand";
+    brand.textContent = phone.brand;
+
+    const name = document.createElement("h3");
+    name.textContent = phone.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = phone.price || t.unknown;
+
+    const order = document.createElement("a");
+    order.className = "whatsapp";
+    order.textContent = t.order;
+    order.href = "https://wa.me/23568744940?text=" + encodeURIComponent(message);
+    order.target = "_blank";
+    order.rel = "noopener";
+
+    content.append(brand, name, price, order);
+    card.append(picture, content);
+    products.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    selectedBrand = button.dataset.brand;
+    displayPhones();
+  });
+});
+
+search.addEventListener("input", displayPhones);
+
+displayPhones();
+</script>
+
 </body>
-      </html>
-      
+  </html>
+  
